@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $E$ be the set of positive integers $n=p^a m^2$ with $p$ prime, $a,m$ positive integers, $p\\equiv a\\equiv 1\\pmod 4$, and $\\gcd(p,m)=1$.",
+      "id": "euler-domain",
+      "lean_fragment": "let eulerForm (n : ℕ) : Prop :=\n    ∃ p a m : ℕ, p.Prime ∧ p % 4 = 1 ∧ a % 4 = 1 ∧ 0 < m ∧\n      Nat.Coprime p m ∧ n = p ^ a * m ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\omega(n)$ count the distinct prime factors of $n$, and let $\\Omega(n)$ count the prime factors with multiplicity. For real $\\alpha,\\beta$, define\n$$\nE_{\\alpha,\\beta}=\\{n\\in E:\\Omega(n)\\ge \\alpha\\omega(n)+\\beta\\},",
+      "id": "prime-factor-inequality",
+      "lean_fragment": "let satisfies (α β : ℝ) (n : ℕ) : Prop :=\n    α * (ArithmeticFunction.cardDistinctFactors n : ℝ) + β ≤\n      (ArithmeticFunction.cardFactors n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "E_{\\alpha,\\beta}(x)=\\#\\{n\\in E_{\\alpha,\\beta}:n\\le x\\}.",
+      "id": "threshold-count",
+      "lean_fragment": "let count (α β : ℝ) (X : ℕ) : ℕ :=\n    let qualifies : ℕ → Prop := fun n => eulerForm n ∧ satisfies α β n\n    letI : DecidablePred qualifies := fun n => Classical.propDecidable (qualifies n)\n    ((Finset.Icc 1 X).filter qualifies).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Zelinsky’s Conjecture 1 asserts that for all real $\\alpha_1,\\alpha_2,\\beta_1,\\beta_2$ with $\\alpha_1>\\alpha_2>2$",
+      "id": "parameter-scope",
+      "lean_fragment": "∀ α₁ α₂ β₁ β₂ : ℝ, 2 < α₂ → α₂ < α₁ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "E_{\\alpha_1,\\beta_1}\\subseteq E_{\\alpha_2,\\beta_2}",
+      "id": "inclusion",
+      "lean_fragment": "∀ n, eulerForm n → satisfies α₁ β₁ n → satisfies α₂ β₂ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lim_{x\\to+\\infty}\\frac{E_{\\alpha_1,\\beta_1}(x)}{E_{\\alpha_2,\\beta_2}(x)}=0",
+      "id": "relative-density-limit",
+      "lean_fragment": "Tendsto (fun X : ℕ => (count α₁ β₁ X : ℝ) / count α₂ β₂ X) atTop (𝓝 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5038611c91559076d8f0bee3b23c49fccbc17bfb",
+  "reading": {
+    "en": {
+      "contribution": "The target expands Conjecture 1 into its universal inclusion and relative-density limit and expresses the threshold counts using finite sets.",
+      "credit": "Joshua Zelinsky posed Conjecture 1 in Integers 21 (2021), A76, section 7, page 48. TrureTuring contributors formalized its refutation in ZelinskyOmegaRatioDensity.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Zelinsky uses relative density among Euler-form integers to compare necessary prime-factor inequalities motivated by odd perfect numbers.",
+      "statement": "Let $E$ be the set of positive integers $n=p^a m^2$ with $p$ prime, $a,m$ positive integers, $p\\equiv a\\equiv 1\\pmod 4$, and $\\gcd(p,m)=1$. Let $\\omega(n)$ count the distinct prime factors of $n$, and let $\\Omega(n)$ count the prime factors with multiplicity. For real $\\alpha,\\beta$, define\n$$\nE_{\\alpha,\\beta}=\\{n\\in E:\\Omega(n)\\ge \\alpha\\omega(n)+\\beta\\},\n\\qquad\nE_{\\alpha,\\beta}(x)=\\#\\{n\\in E_{\\alpha,\\beta}:n\\le x\\}.\n$$\n\nZelinsky’s Conjecture 1 asserts that for all real $\\alpha_1,\\alpha_2,\\beta_1,\\beta_2$ with $\\alpha_1>\\alpha_2>2$, both\n$$\nE_{\\alpha_1,\\beta_1}\\subseteq E_{\\alpha_2,\\beta_2}\n\\qquad\\text{and}\\qquad\n\\lim_{x\\to+\\infty}\\frac{E_{\\alpha_1,\\beta_1}(x)}{E_{\\alpha_2,\\beta_2}(x)}=0\n$$\nhold.",
+      "title": "Zelinsky’s Conjecture 1 on prime-factor inequalities in Euler-form integers"
+    },
+    "zh": {
+      "contribution": "目标保留猜想 1 对四个实参数的全称量词，并明确写出集合包含和相对密度为零两项结论。计数用有限集合表达。",
+      "credit": "Joshua Zelinsky 在 Integers 21（2021）A76 第 7 节第 48 页提出猜想 1。TrureTuring 贡献者在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 ZelinskyOmegaRatioDensity.result 中形式化了否证。",
+      "motivation": "Joshua Zelinsky 用欧拉形式整数中的相对密度，比较奇完全数研究中素因子计数必要条件的强弱。",
+      "statement": "令 $E$ 为形如 $n=p^a m^2$ 的正整数集合，其中 $p$ 为素数，$a,m$ 为正整数，$p\\equiv a\\equiv 1\\pmod 4$，且 $\\gcd(p,m)=1$。记 $\\omega(n)$ 为 $n$ 的不同素因子个数，$\\Omega(n)$ 为按重数计的素因子总数。对实数 $\\alpha,\\beta$，定义\n$$\nE_{\\alpha,\\beta}=\\{n\\in E:\\Omega(n)\\ge \\alpha\\omega(n)+\\beta\\},\n\\qquad\nE_{\\alpha,\\beta}(x)=\\#\\{n\\in E_{\\alpha,\\beta}:n\\le x\\}.\n$$\n\nZelinsky 猜想 1 断言，对任意满足 $\\alpha_1>\\alpha_2>2$ 的实数 $\\alpha_1,\\alpha_2,\\beta_1,\\beta_2$，下列两项同时成立。\n$$\nE_{\\alpha_1,\\beta_1}\\subseteq E_{\\alpha_2,\\beta_2}\n\\qquad\\text{且}\\qquad\n\\lim_{x\\to+\\infty}\\frac{E_{\\alpha_1,\\beta_1}(x)}{E_{\\alpha_2,\\beta_2}(x)}=0\n$$",
+      "title": "Zelinsky 猜想 1：欧拉形式整数的素因子计数不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-110839-E0A3-ZelinskyConjecture1EulerFormPrimeFactorDensity",
+  "review_scope": {
+    "boundary_cases": "The residue a % 4 = 1 implies a > 0. Positive m can be even or odd. Closed thresholds count equality and finite initial zero denominators do not affect the limit.",
+    "correspondence": {
+      "conclusion": "For each admissible tuple the first restriction is contained in the second and the ratio of their counts, in that order, tends to zero.",
+      "correspondence": "The finite set filter implements the restricted counts and the universal implication implements inclusion. Real and natural thresholds yield the same limit by the floor identity.",
+      "definitions": "Page 47 supplies E, the restriction set and the inclusive threshold count. Page 48 defines OR. Page 1 distinguishes the two prime-factor counts.",
+      "hypotheses": "All four parameters are real, both slope comparisons are strict, and both intercepts range over all real numbers.",
+      "reviewer": "site-review-BzHrq0UpwrMd8UpbS8U2CDyAFhl1B1OLQf8yp6k2ZN0",
+      "scope": "The target concerns Conjecture 1 on its full Euler-form domain. Theorem 9 and the distinct research questions in sections 5 and 8 have separate source coordinates.",
+      "source_statement": "Conjecture 1 in section 7, printed and PDF page 48, uses both conditions in the preceding definition of substantially stronger."
+    },
+    "dependencies": "The statement uses Mathlib arithmetic functions, finite sets and real filter limits. The TrureTuring declaration is a fixed cited refutation for the proof phase.",
+    "domains": "The target tests positive integers of the stated Euler form using natural witnesses and real slopes and intercepts. The threshold varies independently of the fixed real parameters.",
+    "nonvacuity": "For any real pair, choose an exponent a congruent to 1 modulo 4 with a at least alpha plus beta. Then 5 raised to a has one distinct prime factor and a total factors and eventually contributes to every count.",
+    "preparer": "site-publication-5038611c91559076d8f0bee3b23c49fccbc17bfb",
+    "reviewer": "site-review-BzHrq0UpwrMd8UpbS8U2CDyAFhl1B1OLQf8yp6k2ZN0",
+    "source_sha256": "6422d6b536b8ee4615f93689342b7dd1fbfa2f7fc91ebb48387afd0da898f068",
+    "target_digest": "d3de5781417d836f6d0f2db0b174b54df1e250ba822feb7b15adeffeb071ad35"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joshua Zelinsky"
+    ],
+    "locator": "§7, pp. 47–48 (PDF pp. 47–48). Page 47 defines E and its counting convention. Page 48 defines OR and “substantially stronger” and states Conjecture 1.",
+    "path": "README.md",
+    "prior_credit": "Joshua Zelinsky posed the conjecture in the cited journal article. TrureTuring contributors formalized a refutation of the full claim at the cited revision. Their parameters (α₁, β₁) = (4, 0) and (α₂, β₂) = (3, 0) satisfy the inclusion, and the count ratio stays bounded below by a positive constant for all sufficiently large thresholds.",
+    "revision": "5038611c91559076d8f0bee3b23c49fccbc17bfb",
+    "sha256": "6422d6b536b8ee4615f93689342b7dd1fbfa2f7fc91ebb48387afd0da898f068"
+  },
+  "source_digest": "6422d6b536b8ee4615f93689342b7dd1fbfa2f7fc91ebb48387afd0da898f068",
+  "sources": {
+    "README.md": {
+      "sha256": "6422d6b536b8ee4615f93689342b7dd1fbfa2f7fc91ebb48387afd0da898f068"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped Topology\n\ndef wishpool_target_prop : Prop :=\n  let eulerForm (n : ℕ) : Prop :=\n    ∃ p a m : ℕ, p.Prime ∧ p % 4 = 1 ∧ a % 4 = 1 ∧ 0 < m ∧\n      Nat.Coprime p m ∧ n = p ^ a * m ^ 2\n  let satisfies (α β : ℝ) (n : ℕ) : Prop :=\n    α * (ArithmeticFunction.cardDistinctFactors n : ℝ) + β ≤\n      (ArithmeticFunction.cardFactors n : ℝ)\n  let count (α β : ℝ) (X : ℕ) : ℕ :=\n    let qualifies : ℕ → Prop := fun n => eulerForm n ∧ satisfies α β n\n    letI : DecidablePred qualifies := fun n => Classical.propDecidable (qualifies n)\n    ((Finset.Icc 1 X).filter qualifies).card\n  ∀ α₁ α₂ β₁ β₂ : ℝ, 2 < α₂ → α₂ < α₁ →\n    (∀ n, eulerForm n → satisfies α₁ β₁ n → satisfies α₂ β₂ n) ∧\n    Tendsto (fun X : ℕ => (count α₁ β₁ X : ℝ) / count α₂ β₂ X) atTop (𝓝 0)\n",
+    "state": "preparing",
+    "target_digest": "d3de5781417d836f6d0f2db0b174b54df1e250ba822feb7b15adeffeb071ad35"
+  },
+  "target_id": "proposition"
+}

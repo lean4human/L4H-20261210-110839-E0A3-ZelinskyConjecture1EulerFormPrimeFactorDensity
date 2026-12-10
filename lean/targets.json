@@ -24,6 +24,30 @@
           "value": "Zelinsky 用欧拉形式整数中的相对密度，比较源于奇完全数研究的素因子计数不等式的强弱。"
         }
       },
+      "review": {
+        "boundary_cases": "The residue a % 4 = 1 implies a > 0. Positive m can be even or odd. Closed thresholds count equality and finite initial zero denominators do not affect the limit.",
+        "correspondence": {
+          "conclusion": "For each admissible tuple the first restriction is contained in the second and the ratio of their counts, in that order, tends to zero.",
+          "correspondence": "The finite set filter implements the restricted counts and the universal implication implements inclusion. Real and natural thresholds yield the same limit by the floor identity.",
+          "definitions": "Page 47 supplies E, the restriction set and the inclusive threshold count. Page 48 defines OR. Page 1 distinguishes the two prime-factor counts.",
+          "hypotheses": "All four parameters are real, both slope comparisons are strict, and both intercepts range over all real numbers.",
+          "reviewer": "site-review-BzHrq0UpwrMd8UpbS8U2CDyAFhl1B1OLQf8yp6k2ZN0",
+          "scope": "The target concerns Conjecture 1 on its full Euler-form domain. Theorem 9 and the distinct research questions in sections 5 and 8 have separate source coordinates.",
+          "source_statement": "Conjecture 1 in section 7, printed and PDF page 48, uses both conditions in the preceding definition of substantially stronger."
+        },
+        "dependencies": "The statement uses Mathlib arithmetic functions, finite sets and real filter limits. The TrureTuring declaration is a fixed cited refutation for the proof phase.",
+        "domains": "The target tests positive integers of the stated Euler form using natural witnesses and real slopes and intercepts. The threshold varies independently of the fixed real parameters.",
+        "evidence": {
+          "audit_sha256": "3bc9a35eefff4d5db622717cf5b5f7e5262949f8543fae25b597de265e190731",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b59a5a28306f590a0b2e734d425de90f4699f11df7f0ea9c7752e0bb1f1030fe"
+        },
+        "nonvacuity": "For any real pair, choose an exponent a congruent to 1 modulo 4 with a at least alpha plus beta. Then 5 raised to a has one distinct prime factor and a total factors and eventually contributes to every count.",
+        "preparer": "site-publication-5038611c91559076d8f0bee3b23c49fccbc17bfb",
+        "reviewer": "site-review-BzHrq0UpwrMd8UpbS8U2CDyAFhl1B1OLQf8yp6k2ZN0",
+        "source_sha256": "6422d6b536b8ee4615f93689342b7dd1fbfa2f7fc91ebb48387afd0da898f068",
+        "target_digest": "d3de5781417d836f6d0f2db0b174b54df1e250ba822feb7b15adeffeb071ad35"
+      },
       "source": {
         "authors": [
           "Joshua Zelinsky"
@@ -34,7 +58,7 @@
         "revision": "5038611c91559076d8f0bee3b23c49fccbc17bfb",
         "sha256": "6422d6b536b8ee4615f93689342b7dd1fbfa2f7fc91ebb48387afd0da898f068"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d3de5781417d836f6d0f2db0b174b54df1e250ba822feb7b15adeffeb071ad35"
     }
   }

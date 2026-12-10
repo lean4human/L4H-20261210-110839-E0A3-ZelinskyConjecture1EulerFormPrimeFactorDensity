@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The residue of a forces a to be positive. The inequality 0 < m excludes zero and admits m = 1 as well as even m.",
+      "clause": "euler-domain",
+      "conclusion": "Euler membership is exactly the existence of such a triple. The positive witnesses guarantee positivity of the product.",
+      "definitions": "The triple uses a prime p, the positive exponent a, a positive square root m, and the product p raised to a times m squared.",
+      "dependencies": "The domain uses natural exponentiation, Nat.Prime and Nat.Coprime from Mathlib.",
+      "hypotheses": "The residues p % 4 = 1 and a % 4 = 1 implement both congruences. Nat.Coprime p m implements the greatest common divisor condition.",
+      "nonvacuity": "The choices p = 5 and a = 1 admit m = 1 and m = 2, which give Euler forms of both parities.",
+      "quantifiers": "For each candidate natural number n, the domain requires the existence of one triple p, a, m.",
+      "scope_and_credit": "Zelinsky defines E in section 7 on page 47 for positive integers. Perfection and oddness are absent from this membership test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak comparison includes equality. The restriction is used on positive Euler forms, so behavior of the factor functions at zero is immaterial.",
+      "clause": "prime-factor-inequality",
+      "conclusion": "The Lean expression alpha times the distinct count plus beta is at most the total count, which has the same direction as Omega greater than or equal to that quantity.",
+      "definitions": "ArithmeticFunction.cardDistinctFactors gives the count without multiplicity and ArithmeticFunction.cardFactors gives the total with multiplicity.",
+      "dependencies": "The two Mathlib arithmetic functions distinguish the prime support cardinality from its total exponent count.",
+      "hypotheses": "Both counts are cast to real numbers before using the real slope and intercept, which may be negative outside the conjecture hypotheses.",
+      "nonvacuity": "For any fixed finite real parameters, powers of the prime 5 with exponent congruent to 1 modulo 4 have distinct count one and arbitrarily large total count.",
+      "quantifiers": "For any real slope and intercept the predicate evaluates the same inequality at a candidate natural number n.",
+      "scope_and_credit": "The notation comes from page 1 and the OR inequality from page 48 of Zelinsky’s article. The shorthand set in the manuscript expands those definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Threshold X = 0 gives an empty interval. A qualifying integer equal to X is included, as required by the source’s at-most convention.",
+      "clause": "threshold-count",
+      "conclusion": "Finset.card counts each qualifying integer once regardless of how many witnesses might establish Euler membership.",
+      "definitions": "The filter keeps n precisely when it has Euler form and satisfies the specified prime-factor inequality.",
+      "dependencies": "Finset.Icc and filter implement the bounded count. Classical.propDecidable supplies decidability without altering membership.",
+      "hypotheses": "The lower endpoint is 1 and the inclusive upper endpoint is X. The count concerns positive integers and uses no further predicates.",
+      "nonvacuity": "A qualifying positive prime power 5 raised to an exponent congruent to 1 modulo 4 remains in the count at every larger threshold.",
+      "quantifiers": "There is a count at each natural threshold X for every fixed real pair alpha and beta.",
+      "scope_and_credit": "This is the page 47 convention for A(x) applied to the set defined by OR on page 48.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Slope equality and the endpoint alpha two = 2 fall outside the hypothesis. Zero or negative intercepts remain admissible.",
+      "clause": "parameter-scope",
+      "conclusion": "The hypotheses precede one conjunction, so both containment and the limit must hold at every admissible tuple.",
+      "definitions": "Alpha indexes the slope multiplying the distinct count and beta is the additive intercept for the same index.",
+      "dependencies": "The quantification uses the real order and implication in Mathlib without extra analytic assumptions.",
+      "hypotheses": "The two strict inequalities 2 < alpha two and alpha two < alpha one express the full slope assumption. Both intercepts are unrestricted.",
+      "nonvacuity": "The tuple with slopes 4 and 3 and both intercepts zero satisfies the two strict inequalities.",
+      "quantifiers": "The target universally quantifies all four real parameters in the manuscript and the paper.",
+      "scope_and_credit": "The four parameters and the two slope hypotheses are stated in Conjecture 1 on printed and PDF page 48.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This inclusion allows equality of the sets and includes members at an equality in either prime-factor inequality.",
+      "clause": "inclusion",
+      "conclusion": "The pointwise conclusion is the index-two inequality at that n, which keeps the same Euler form and gives inclusion in the stated direction.",
+      "definitions": "Membership in the first restriction set consists of Euler membership together with the index-one inequality.",
+      "dependencies": "The quantified implication uses only the shared Euler predicate and the two real inequalities.",
+      "hypotheses": "The pointwise premises require Euler membership and the index-one inequality at the same n.",
+      "nonvacuity": "Every first restriction has qualifying Euler forms for sufficiently large exponents of 5 within the required congruence class.",
+      "quantifiers": "For each admissible real tuple the first conjunct quantifies over every candidate natural number n.",
+      "scope_and_credit": "This is condition 1 in the definition of substantially stronger on page 48. The two clauses compose the full conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For any fixed second pair, sufficiently large exponents a congruent to 1 modulo 4 give 5 to the a in the denominator set. Initial zero denominators have no effect on the limit.",
+      "clause": "relative-density-limit",
+      "conclusion": "Tendsto atTop to the neighborhood filter of zero expresses condition 2. The same quotient at real x at least one is its value at the floor of x.",
+      "definitions": "The quotient is a real ratio of two counts. The first restriction is the numerator and the second restriction is the denominator.",
+      "dependencies": "The translation uses real division and Filter.Tendsto. Since floor x tends to infinity, the step function at real thresholds and its sequence at natural thresholds have equivalent limits.",
+      "hypotheses": "The slope assumptions are shared by both conjuncts. The eventual denominator positivity follows from the definitions and needs no assumption on beta.",
+      "nonvacuity": "One qualifying prime power already gives eventual denominator positivity because the counts are nondecreasing in the threshold.",
+      "quantifiers": "For each admissible fixed tuple, the threshold alone tends to positive infinity and the limit value is zero.",
+      "scope_and_credit": "Page 48 divides by the count for Q, the second restriction. Theorem 9 instead compares a single restriction with the full E.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b59a5a28306f590a0b2e734d425de90f4699f11df7f0ea9c7752e0bb1f1030fe",
+  "repository": "lean4human/L4H-20261210-110839-E0A3-ZelinskyConjecture1EulerFormPrimeFactorDensity",
+  "reviewer_operation": "site-review-BzHrq0UpwrMd8UpbS8U2CDyAFhl1B1OLQf8yp6k2ZN0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed journal text on page 1 distinguishes Omega from omega. Section 7 on page 47 gives the Euler-form domain, the restriction set, and the at-most counting convention. Page 48 supplies OR, the two numbered clauses of substantially stronger, and Conjecture 1 with all four real parameters and both strict slope hypotheses. The frozen statement expands every one of these components. The count is constant between consecutive integers and the denominator is eventually positive for each fixed parameter pair, so the natural-threshold Lean limit is equivalent to the real-threshold source limit. Theorem 9 and the additional questions of the article have different targets.",
+  "source_digest": "6422d6b536b8ee4615f93689342b7dd1fbfa2f7fc91ebb48387afd0da898f068",
+  "target_id": "proposition"
+}
