@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-110839-E0A3-ZelinskyConjecture1EulerFormPrimeFactorDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $E$ be the set of positive integers $n=p^a m^2$ with $p$ prime, $a,m$ positive integers, $p\\equiv a\\equiv 1\\pmod 4$, and $\\gcd(p,m)=1$. Let $\\omega(n)$ count the distinct prime factors of $n$, and let $\\Omega(n)$ count the prime factors with multiplicity. For real $\\alpha,\\beta$, define\n$$\nE_{\\alpha,\\beta}=\\{n\\in E:\\Omega(n)\\ge \\alpha\\omega(n)+\\beta\\},\n\\qquad\nE_{\\alpha,\\beta}(x)=\\#\\{n\\in E_{\\alpha,\\beta}:n\\le x\\}.\n$$\n\nZelinsky’s Conjecture 1 asserts that for all real $\\alpha_1,\\alpha_2,\\beta_1,\\beta_2$ with $\\alpha_1>\\alpha_2>2$, both\n$$\nE_{\\alpha_1,\\beta_1}\\subseteq E_{\\alpha_2,\\beta_2}\n\\qquad\\text{and}\\qquad\n\\lim_{x\\to+\\infty}\\frac{E_{\\alpha_1,\\beta_1}(x)}{E_{\\alpha_2,\\beta_2}(x)}=0\n$$\nhold.",
+          "title": "Zelinsky’s Conjecture 1 on prime-factor inequalities in Euler-form integers",
+          "value": "Zelinsky uses relative density among Euler-form integers to compare the strength of prime-factor inequalities motivated by odd perfect numbers."
+        },
+        "zh": {
+          "statement": "令 $E$ 为形如 $n=p^a m^2$ 的正整数集合，其中 $p$ 为素数，$a,m$ 为正整数，$p\\equiv a\\equiv 1\\pmod 4$，且 $\\gcd(p,m)=1$。记 $\\omega(n)$ 为 $n$ 的不同素因子个数，$\\Omega(n)$ 为按重数计的素因子总数。对实数 $\\alpha,\\beta$，定义\n$$\nE_{\\alpha,\\beta}=\\{n\\in E:\\Omega(n)\\ge \\alpha\\omega(n)+\\beta\\},\n\\qquad\nE_{\\alpha,\\beta}(x)=\\#\\{n\\in E_{\\alpha,\\beta}:n\\le x\\}.\n$$\n\nZelinsky 猜想 1 断言，对任意满足 $\\alpha_1>\\alpha_2>2$ 的实数 $\\alpha_1,\\alpha_2,\\beta_1,\\beta_2$，下列两项同时成立。\n$$\nE_{\\alpha_1,\\beta_1}\\subseteq E_{\\alpha_2,\\beta_2}\n\\qquad\\text{且}\\qquad\n\\lim_{x\\to+\\infty}\\frac{E_{\\alpha_1,\\beta_1}(x)}{E_{\\alpha_2,\\beta_2}(x)}=0\n$$",
+          "title": "Zelinsky 猜想 1：欧拉形式整数的素因子计数不等式",
+          "value": "Zelinsky 用欧拉形式整数中的相对密度，比较源于奇完全数研究的素因子计数不等式的强弱。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joshua Zelinsky"
+        ],
+        "locator": "§7, pp. 47–48 (PDF pp. 47–48). Page 47 defines E and its counting convention. Page 48 defines OR and “substantially stronger” and states Conjecture 1.",
+        "path": "README.md",
+        "prior_credit": "Joshua Zelinsky posed the conjecture in the cited journal article. TrureTuring contributors formalized a refutation of the full claim at the cited revision. Their parameters (α₁, β₁) = (4, 0) and (α₂, β₂) = (3, 0) satisfy the inclusion, and the count ratio stays bounded below by a positive constant for all sufficiently large thresholds.",
+        "revision": "5038611c91559076d8f0bee3b23c49fccbc17bfb",
+        "sha256": "6422d6b536b8ee4615f93689342b7dd1fbfa2f7fc91ebb48387afd0da898f068"
+      },
+      "state": "preparing",
+      "target_digest": "d3de5781417d836f6d0f2db0b174b54df1e250ba822feb7b15adeffeb071ad35"
+    }
+  }
 }
